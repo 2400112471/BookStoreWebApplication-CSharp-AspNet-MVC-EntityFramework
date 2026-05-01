@@ -1,0 +1,49 @@
+﻿@model IEnumerable<BookStore.Web.Models.UserRequest>
+
+@{
+    ViewData["Title"] = "My Requests";
+}
+
+<h2>My Requests</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ New Request</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Admin Note</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var req in Model)
+        {
+            <tr class="@(req.Status == "Approved" ? "table-success" : req.Status == "Denied" ? "table-danger" : "")">
+                <td>@req.Title</td>
+                <td>@req.Description</td>
+                <td>@req.CategoryId</td>
+                <td>@req.Status</td>
+                <td>@req.AdminNote</td>
+                <td>@req.CreatedAt.ToLocalTime().ToString("g")</td>
+                <td>
+                    @if (req.Status == "Pending")
+                    {
+                        <a asp-action="Edit" asp-route-id="@req.Id" class="btn btn-sm btn-warning">Edit</a>
+                        <form asp-action="Delete" method="post" class="d-inline"
+                              onsubmit="return confirm('Are you sure you want to delete this request?');">
+                            <input type="hidden" name="id" value="@req.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

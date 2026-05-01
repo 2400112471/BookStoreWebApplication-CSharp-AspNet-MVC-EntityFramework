@@ -1,0 +1,17 @@
+﻿@model IEnumerable<BookStore.Web.Models.Order>
+<h2>Order History</h2>
+@foreach (var order in Model)
+{
+	<div class="card my-2">
+		<div class="card-body">
+			<h5>Order #@order.Id - @order.OrderDate</h5>
+			<ul>
+				@foreach (var item in order.OrderItems)
+				{
+					<li>@item.Book.Title - Qty: @item.Quantity - $@item.Price</li>
+				}
+			</ul>
+			<strong>Total: $@order.Total</strong>
+		</div>
+	</div>
+}

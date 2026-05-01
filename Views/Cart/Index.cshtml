@@ -1,0 +1,15 @@
+﻿@model IEnumerable<BookStore.Web.Models.CartItem>
+<h2>Your Cart</h2>
+<table class="table">
+	<tr><th>Book</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+	@foreach (var item in Model)
+	{
+		<tr>
+			<td>@item.Book.Title</td>
+			<td>@item.Quantity</td>
+			<td>$@item.Book.Price</td>
+			<td>$@(item.Quantity* item.Book.Price)</td>
+		</tr>
+	}
+</table>
+<a asp-action="Checkout" class="btn btn-success">Checkout</a>
