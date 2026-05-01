@@ -1,0 +1,31 @@
+﻿@model IEnumerable<BookStore.Web.Models.ForumPost>
+
+<h2>Forum</h2>
+<a asp-action="Create" class="btn btn-primary">New Post</a>
+<hr />
+
+@foreach (var post in Model)
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            @if (post.IsBookRequest)
+            {
+                <span class="badge bg-warning text-dark">Book Request</span>
+                <h4>
+                    <a asp-action="Details" asp-route-id="@post.Id">
+                        Request: @post.RequestedBookTitle
+                    </a>
+                </h4>
+            }
+            else
+            {
+                <h4>
+                    <a asp-action="Details" asp-route-id="@post.Id">@post.Title</a>
+                </h4>
+            }
+
+            <p>@post.Content.Substring(0, Math.Min(post.Content.Length, 150))...</p>
+            <small>by @post.User.UserName on @post.CreatedAt</small>
+        </div>
+    </div>
+}
