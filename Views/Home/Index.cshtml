@@ -1,0 +1,63 @@
+﻿@model IEnumerable<BookStore.Web.Models.Book>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">📚 Welcome to BookStore</h1>
+    <p class="lead">Explore books or navigate to other sections.</p>
+</div>
+
+<!-- 🔹 Quick Navigation Section -->
+<div class="row mb-5">
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-primary w-100" asp-controller="Books" asp-action="Index">Books</a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-secondary w-100" asp-controller="Categories" asp-action="Index">Categories</a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-success w-100" asp-controller="CartItems" asp-action="Index">Cart</a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-info w-100" asp-controller="Orders" asp-action="Index">Orders</a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-warning w-100" asp-controller="OrderItems" asp-action="Index">Order Items</a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-dark w-100" asp-controller="ForumPosts" asp-action="Index">Forum Posts</a>
+    </div>
+    <div class="col-md-3 mb-3">
+        <a class="btn btn-outline-dark w-100" asp-controller="ForumComments" asp-action="Index">Forum Comments</a>
+    </div>
+</div>
+
+<hr />
+
+<!-- 🔹 Book Catalog Section -->
+<h2>Available Books</h2>
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var book in Model)
+        {
+            <div class="col-md-3">
+                <div class="card mb-3 shadow-sm">
+                    <img src="@book.ImageUrl" class="card-img-top" alt="@book.Title" />
+                    <div class="card-body">
+                        <h5 class="card-title">@book.Title</h5>
+                        <p class="card-text text-muted">@book.Author</p>
+                        <p class="fw-bold">@book.Price.ToString("C")</p>
+                        <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@book.Id" class="btn btn-primary">Add to Cart</a>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No books available yet.</p>
+    }
+</div>

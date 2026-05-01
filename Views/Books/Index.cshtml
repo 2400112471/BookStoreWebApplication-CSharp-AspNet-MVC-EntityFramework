@@ -1,0 +1,23 @@
+﻿@model IEnumerable<BookStore.Web.Models.Book>
+<h2>Books</h2>
+<form method="get">
+	<input type="text" name="search" placeholder="Search books" />
+	<button type="submit">Search</button>
+</form>
+<div class="row">
+	@foreach (var book in Model)
+	{
+		<div class="col-md-4">
+			<div class="card">
+				<img src="@book.ImageUrl" class="card-img-top" alt="@book.Title" />
+				<div class="card-body">
+					<h5>@book.Title</h5>
+					<p>@book.Author</p>
+					<p>$@book.Price</p>
+					<a asp-action="Details" asp-route-id="@book.Id" class="btn btn-primary">Details</a>
+				</div>
+			</div>
+		</div>
+	}
+	}
+</div>

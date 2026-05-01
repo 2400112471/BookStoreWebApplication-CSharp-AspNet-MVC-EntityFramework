@@ -1,0 +1,27 @@
+﻿@model BookStore.Web.Models.ForumComment
+
+@{
+    ViewData["Title"] = "Comment Details";
+}
+
+<h2>Comment Details</h2>
+
+<div>
+    <h4>Forum Comment</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Content</dt>
+        <dd class="col-sm-10">@Model.Content</dd>
+
+        <dt class="col-sm-2">Created At</dt>
+        <dd class="col-sm-10">@Model.CreatedAt.ToString("g")</dd>
+
+        <dt class="col-sm-2">Forum Post</dt>
+        <dd class="col-sm-10">@Model.ForumPost?.Title</dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a> |
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
