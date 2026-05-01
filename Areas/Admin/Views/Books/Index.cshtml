@@ -1,0 +1,22 @@
+﻿@model IEnumerable<BookStore.Web.Models.Book>
+<h2>Admin - Manage Books</h2>
+<a asp-action="Create" class="btn btn-primary">Add New Book</a>
+<table class="table mt-3">
+	<tr><th>Title</th><th>Author</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+	@foreach (var b in Model)
+	{
+		<tr>
+			<td>@b.Title</td>
+			<td>@b.Author</td>
+			<td>$@b.Price</td>
+			<td>@b.Status</td>
+			<td>
+				<a asp-action="Edit" asp-route-id="@b.Id" class="btn btn-sm btn-warning">Edit</a>
+				<a asp-action="Delete" asp-route-id="@b.Id" class="btn btn-sm btn-danger">Delete</a>
+				<a asp-action="ChangeStatus" asp-route-id="@b.Id" asp-route-status="Published" class="btn btn-sm btn-success">Publish</a>
+				<a asp-action="ChangeStatus" asp-route-id="@b.Id" asp-route-status="Draft" class="btn btn-sm btn-secondary">Draft</a>
+				<a asp-action="ChangeStatus" asp-route-id="@b.Id" asp-route-status="Pending" class="btn btn-sm btn-info">Pending</a>
+			</td>
+		</tr>
+	}
+</table>

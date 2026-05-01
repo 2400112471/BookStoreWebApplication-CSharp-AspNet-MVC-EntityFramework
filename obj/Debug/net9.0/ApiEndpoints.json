@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 [
   {
     "ContainingType": "BookStore.Api.Controllers.UserRequestsController",
@@ -121,3 +122,6 @@
     "ReturnTypes": []
   }
 ]
+=======
+[]
+>>>>>>> e7e164c43fce3c21bf26250438870335018e273d
