@@ -1,0 +1,29 @@
+﻿@model BookStore.Web.Models.ForumComment
+
+@{
+    ViewData["Title"] = "Delete Comment";
+}
+
+<h2>Delete Comment</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Forum Comment</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">Content</dt>
+        <dd class="col-sm-10">@Model.Content</dd>
+
+        <dt class="col-sm-2">Created At</dt>
+        <dd class="col-sm-10">@Model.CreatedAt.ToString("g")</dd>
+
+        <dt class="col-sm-2">Forum Post</dt>
+        <dd class="col-sm-10">@Model.ForumPost?.Title</dd>
+    </dl>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>
