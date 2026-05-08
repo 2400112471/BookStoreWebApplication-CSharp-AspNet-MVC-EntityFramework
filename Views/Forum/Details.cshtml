@@ -1,0 +1,32 @@
+﻿@model BookStore.Web.Models.ForumPost
+
+@if (Model.IsBookRequest)
+{
+    <h2>📚 Book Request: @Model.RequestedBookTitle</h2>
+}
+else
+{
+    <h2>@Model.Title</h2>
+}
+
+<p>@Model.Content</p>
+<small>Posted by @Model.User.UserName on @Model.CreatedAt</small>
+
+<hr />
+<h4>Comments</h4>
+@foreach (var c in Model.Comments.OrderByDescending(c => c.CreatedAt))
+{
+    <div class="mb-2">
+        <strong>@c.User.UserName:</strong> @c.Content
+        <br />
+        <small>@c.CreatedAt</small>
+    </div>
+}
+
+<form asp-action="AddComment" method="post">
+    <input type="hidden" name="postId" value="@Model.Id" />
+    <div class="form-group">
+        <textarea name="content" class="form-control" placeholder="Write a comment..."></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Comment</button>
+</form>
