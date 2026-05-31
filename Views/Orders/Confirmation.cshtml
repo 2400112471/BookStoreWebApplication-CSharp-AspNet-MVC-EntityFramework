@@ -1,0 +1,30 @@
+﻿@model BookStore.Web.Models.Order
+<h2>Order Confirmation</h2>
+
+<p>Thank you for your order placed on <b>@Model.OrderDate</b>!</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Book</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderItems)
+        {
+            <tr>
+                <td>@item.Book.Title</td>
+                <td>$@item.Price</td>
+                <td>@item.Quantity</td>
+                <td>$@(item.Price* item.Quantity)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h4>Grand Total: $@Model.Total</h4>
+
+<a asp-controller="Books" asp-action="Index" class="btn btn-primary">Continue Shopping</a>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<BookStore.Web.Models.Order>
+
+<h2>All User Orders</h2>
+
+<div class="row">
+    @if (!Model.Any())
+    {
+        <p>No orders placed yet.</p>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <strong>Order #@order.Id</strong> <br />
+                        <small>@order.OrderDate.ToString("g")</small>
+                    </div>
+                    <div class="card-body">
+                        <p><b>User:</b> @order.User.DisplayName (@order.User.Email)</p>
+                        <p><b>Total:</b> $@order.Total</p>
+                        <ul>
+                            @foreach (var item in order.OrderItems.Take(3)) // preview only first 3
+                            {
+                                <li>@item.Book.Title (x@item.Quantity)</li>
+                            }
+                        </ul>
+                        @if (order.OrderItems.Count > 3)
+                        {
+                            <p><i>+ more...</i></p>
+                        }
+                    </div>
+                    <div class="card-footer text-center">
+                        <a asp-action="AdminDetails" asp-route-id="@order.Id" class="btn btn-primary">View Details</a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

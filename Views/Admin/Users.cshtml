@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BookStore.Web.Models.ApplicationUser>
+<h2>User Management</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Display Name</th>
+            <th>Suspended Until</th>
+            <th>day</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.DisplayName</td>
+                <td>@(user.SuspendedUntil?.ToString("g") ?? "Active")</td>
+                <td>
+                    @if (user.SuspendedUntil.HasValue && user.SuspendedUntil > DateTime.UtcNow)
+                    {
+                        <form asp-action="Unsuspend" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@user.Id" />
+                            <button type="submit" class="btn btn-success btn-sm">Un-Suspend</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="Suspend" method="post" class="d-inline">
+                            <input type="hidden" name="id" value="@user.Id" />
+                            <input type="number" name="days" value="7" min="1" class="form-control-sm" />
+                            <button type="submit" class="btn btn-warning btn-sm">Suspend</button>
+                        </form>
+                    }
+
+                    <form asp-action="Delete" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@user.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

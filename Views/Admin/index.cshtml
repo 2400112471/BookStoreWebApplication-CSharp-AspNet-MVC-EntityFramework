@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<h2>Admin Dashboard</h2>
+
+<div class="row text-center">
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h4>Users</h4>
+            <p>@ViewBag.TotalUsers</p>
+            <a asp-controller="Admin" asp-action="Users" class="btn btn-primary btn-sm mt-2">Manage Users</a>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h4>Books</h4>
+            <p>@ViewBag.TotalBooks</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h4>Orders</h4>
+            <p>@ViewBag.TotalOrders</p>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3 shadow">
+            <h4>Requests</h4>
+            <p>@ViewBag.TotalRequests</p>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<canvas id="dashboardChart" width="400" height="150"></canvas>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('dashboardChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Users', 'Books', 'Orders', 'Requests'],
+                datasets: [{
+                    label: 'Counts',
+                    data: [
+                        @ViewBag.TotalUsers,
+                        @ViewBag.TotalBooks,
+                        @ViewBag.TotalOrders,
+                        @ViewBag.TotalRequests
+                    ],
+                    backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e']
+                }]
+            }
+        });
+    </script>
+}
